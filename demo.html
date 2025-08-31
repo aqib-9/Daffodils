@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Shopping Assistant - Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .demo-controls {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .demo-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .demo-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-1px);
+        }
+        
+        .demo-btn.secondary {
+            background: #00b894;
+        }
+        
+        .demo-btn.secondary:hover {
+            background: #00a085;
+        }
+        
+        .demo-btn.danger {
+            background: #ff6b6b;
+        }
+        
+        .demo-btn.danger:hover {
+            background: #ee5a24;
+        }
+        
+        .feature-highlight {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .feature-highlight h2 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .feature-highlight p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .multilingual-examples {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .multilingual-examples {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .lang-example {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .lang-example strong {
+            color: #fff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Voice Shopping Assistant - Demo</h1>
+            <p class="subtitle">Experience the future of shopping with voice commands!</p>
+        </header>
+
+        <div class="feature-highlight">
+            <h2>🎯 What You Can Do</h2>
+            <p>
+                This demo showcases a fully functional voice-controlled shopping assistant. 
+                Use voice commands to add items, search products, and manage your shopping list. 
+                No installation required - just speak naturally!
+            </p>
+        </div>
+
+        <div class="feature-highlight" style="background: linear-gradient(45deg, #00b894, #00a085);">
+            <h2>🌍 Multilingual Voice Commands</h2>
+            <p>
+                Try these commands in different languages! Change the language selector above and speak naturally.
+            </p>
+            <div class="multilingual-examples">
+                <div class="lang-example">
+                    <strong>🇺🇸 English:</strong> "add milk", "buy bread", "need eggs"
+                </div>
+                <div class="lang-example">
+                    <strong>🇪🇸 Spanish:</strong> "añadir leche", "comprar pan", "necesito huevos"
+                </div>
+                <div class="lang-example">
+                    <strong>🇫🇷 French:</strong> "acheter lait", "ajouter pain", "j'ai besoin d'œufs"
+                </div>
+                <div class="lang-example">
+                    <strong>🇩🇪 German:</strong> "kaufen Milch", "hinzufügen Brot", "brauche Eier"
+                </div>
+                <div class="lang-example">
+                    <strong>🇮🇳 Hindi:</strong> "खरीदना दूध", "जोड़ना रोटी", "चाहिए अंडे"
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-controls">
+            <h2>🧪 Demo Controls</h2>
+            <p>Try these features to see the voice assistant in action:</p>
+            
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="addSampleData()">📝 Add Sample Items</button>
+                <button class="demo-btn secondary" onclick="testVoiceCommands()">🎤 Test Voice Commands</button>
+                <button class="demo-btn secondary" onclick="showFeatures()">✨ Show Features</button>
+                <button class="demo-btn danger" onclick="clearDemoData()">🗑️ Clear All Data</button>
+            </div>
+        </div>
+
+        <div class="voice-controls">
+            <button id="mic-btn" class="mic-button">
+                <span class="mic-icon">🎤</span>
+                <span class="mic-text">Click to Speak</span>
+            </button>
+            <div id="status" class="status">Ready to listen</div>
+        </div>
+
+        <div class="main-content">
+            <div class="shopping-section">
+                <h2>📝 Shopping List</h2>
+                <div id="shopping-list" class="shopping-list">
+                    <div class="empty-state">Your shopping list is empty. Try saying "add milk" or "add 2 apples"</div>
+                </div>
+            </div>
+
+            <div class="suggestions-section">
+                <h2>💡 Smart Suggestions</h2>
+                <div id="suggestions" class="suggestions">
+                    <div class="suggestion-item">
+                        <span class="suggestion-icon">🌞</span>
+                        <span class="suggestion-text">Summer essentials: watermelon, ice cream</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-section">
+                <h2>🔍 Product Search</h2>
+                <div class="search-controls">
+                    <input type="text" id="search-input" placeholder="Type to search or say 'find milk'">
+                    <button id="search-btn">Search</button>
+                </div>
+                <div id="search-results" class="search-results"></div>
+            </div>
+        </div>
+
+        <div class="voice-commands">
+            <h3>🎯 Voice Commands</h3>
+            <div class="commands-grid">
+                <div class="command-item">
+                    <strong>Add items:</strong> "add milk", "add 2 apples", "buy bread"
+                </div>
+                <div class="command-item">
+                    <strong>Remove items:</strong> "remove milk", "delete apples"
+                </div>
+                <div class="command-item">
+                    <strong>Search:</strong> "find milk", "search for bread"
+                </div>
+                <div class="demo-buttons" style="margin-top: 15px;">
+                    <button class="demo-btn" onclick="goToMain()">🏠 Go to Main App</button>
+                    <button class="demo-btn secondary" onclick="viewSource()">📖 View Source Code</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Demo-specific functions
+        function addSampleData() {
+            if (window.app) {
+                window.app.addItem('milk', 2);
+                window.app.addItem('bread', 1);
+                window.app.addItem('apples', 6);
+                window.app.addItem('chicken breast', 2);
+                window.app.addItem('yogurt', 3);
+                window.app.addItem('rice', 1);
+                
+                // Show success message
+                const status = document.getElementById('status');
+                status.textContent = 'Sample data added! Try voice commands now.';
+                status.style.color = '#00b894';
+                
+                setTimeout(() => {
+                    status.textContent = 'Ready to listen';
+                    status.style.color = 'white';
+                }, 3000);
+            }
+        }
+
+        function testVoiceCommands() {
+            const commands = [
+                'add 3 bananas',
+                'find milk',
+                'remove bread',
+                'add cheese',
+                'search for yogurt',
+                'añadir leche',
+                'comprar pan',
+                'acheter lait'
+            ];
+            
+            let index = 0;
+            const status = document.getElementById('status');
+            
+            function showNextCommand() {
+                if (index < commands.length) {
+                    status.textContent = `Try saying: "${commands[index]}"`;
+                    status.style.color = '#667eea';
+                    index++;
+                    setTimeout(showNextCommand, 3000);
+                } else {
+                    status.textContent = 'Ready to listen';
+                    status.style.color = 'white';
+                }
+            }
+            
+            showNextCommand();
+        }
+
+        function showFeatures() {
+            const features = [
+                '🎤 Voice Recognition: Speak naturally to add items',
+                '🧠 Smart Categorization: Items are automatically organized',
+                '🌞 Seasonal Suggestions: Get recommendations based on time of year',
+                '🔄 Substitute Suggestions: Find alternatives for common items',
+                '💾 Local Storage: Your lists persist between sessions',
+                '🌍 Multilingual: Support for 5 languages',
+                '📱 Responsive: Works on all devices',
+                '⌨️ Keyboard Shortcuts: Ctrl+M to start listening'
+            ];
+            
+            let message = 'Key Features:\n\n' + features.join('\n');
+            alert(message);
+        }
+
+        function clearDemoData() {
+            if (confirm('Are you sure you want to clear all demo data?')) {
+                if (window.app) {
+                    window.app.clearList();
+                    localStorage.clear();
+                    window.app.updateUI();
+                    window.app.generateSuggestions();
+                    
+                    const status = document.getElementById('status');
+                    status.textContent = 'Demo data cleared!';
+                    status.style.color = '#ff6b6b';
+                    
+                    setTimeout(() => {
+                        status.textContent = 'Ready to listen';
+                        status.style.color = 'white';
+                    }, 3000);
+                }
+            }
+        }
+
+        function goToMain() {
+            window.location.href = 'index.html';
+        }
+
+        function viewSource() {
+            window.open('https://github.com/yourusername/voice-command', '_blank');
+        }
+
+        // Initialize demo with welcome message
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (window.app) {
+                    window.app.speak('Welcome to the voice shopping assistant demo! Click add sample items to get started, then try voice commands.');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Command Shopping Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 Voice Shopping Assistant</h1>
+            <p class="subtitle">Speak your shopping needs, we'll handle the rest!</p>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="en-US">English (US)</option>
+                    <option value="es-ES">Español</option>
+                    <option value="fr-FR">Français</option>
+                    <option value="de-DE">Deutsch</option>
+                    <option value="hi-IN">हिंदी</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="voice-controls">
+            <button id="mic-btn" class="mic-button">
+                <span class="mic-icon">🎤</span>
+                <span class="mic-text">Click to Speak</span>
+            </button>
+            <div id="status" class="status">Ready to listen</div>
+            <div class="debug-controls">
+                <button id="test-mic" class="debug-btn">Test Microphone</button>
+                <button id="debug-info" class="debug-btn">Debug Info</button>
+                <button id="retry-voice" class="debug-btn retry-btn" style="display: none;">🔄 Retry Voice</button>
+                <button id="test-command" class="debug-btn">Test Command Processing</button>
+                <div class="troubleshooting-tips">
+                    <p><strong>Voice not working?</strong></p>
+                    <ul>
+                        <li>Use Chrome or Edge browser</li>
+                        <li>Allow microphone access when prompted</li>
+                        <li>Speak clearly and wait for "Listening..."</li>
+                        <li>Check browser console for errors</li>
+                        <li>Ensure stable internet connection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="shopping-section">
+                <h2>📝 Shopping List</h2>
+                <div id="shopping-list" class="shopping-list">
+                    <div class="empty-state">Your shopping list is empty. Try saying "add milk" or "add 2 apples"</div>
+                </div>
+            </div>
+
+            <div class="suggestions-section">
+                <h2>💡 Smart Suggestions</h2>
+                <div id="suggestions" class="suggestions">
+                    <div class="suggestion-item">
+                        <span class="suggestion-icon">🌞</span>
+                        <span class="suggestion-text">Summer essentials: watermelon, ice cream</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-section">
+                <h2>🔍 Product Search</h2>
+                <div class="search-controls">
+                    <input type="text" id="search-input" placeholder="Type to search or say 'find milk'">
+                    <button id="search-btn">Search</button>
+                </div>
+                <div id="search-results" class="search-results"></div>
+            </div>
+        </div>
+
+        <div class="voice-commands">
+            <h3>🎯 Voice Commands</h3>
+            <div class="commands-grid">
+                <div class="command-item">
+                    <strong>Add items:</strong> "add milk", "add 2 apples", "buy bread", "need eggs"
+                </div>
+                <div class="command-item">
+                    <strong>Multilingual:</strong> "añadir leche" (Spanish), "acheter lait" (French)
+                </div>
+                <div class="command-item">
+                    <strong>Remove items:</strong> "remove milk", "delete apples", "eliminar leche"
+                </div>
+                <div class="command-item">
+                    <strong>Search:</strong> "find milk", "search for bread", "buscar leche"
+                </div>
+                <div class="command-item">
+                    <strong>Manage list:</strong> "clear list", "empty list", "limpiar lista"
+                </div>
+                <div class="command-item">
+                    <strong>Get help:</strong> "help", "ayuda" (Spanish)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
